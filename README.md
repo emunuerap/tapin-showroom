@@ -1,73 +1,45 @@
-# React + TypeScript + Vite
+# TapIn Showroom
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The marketing showroom for **TapIn**, a connected hospitality protocol —
+"invisible luxury": zero-friction recognition for guests, operational
+intelligence for venues. Live at https://tapin-showroom.vercel.app
 
-Currently, two official plugins are available:
+Two surfaces:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **`/`** — the Guests/Venues showroom, with a perspective switch between
+  the guest experience (Epicurean Genome, Gratitude Loop) and the venue
+  command center (Sentient Floorplan, predictive yield).
+- **`/products`** — the Products universe: one core intelligence and the
+  surfaces orbiting it (Web SDK, Consumer App, Hospitality OS, Messaging,
+  AI Core, Integrations & Payments).
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React + TypeScript + Vite · Tailwind CSS · Framer Motion · GSAP +
+ScrollTrigger · Three.js (react-three-fiber) · Lenis · lucide-react.
+Deployed on Vercel (`vercel.json`).
 
-## Expanding the ESLint configuration
+## Run it
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci            # install from the lockfile (Node 22, see .nvmrc)
+npm run dev       # dev server on localhost
+npm run build     # typecheck + production build
+npm run lint      # eslint
+npm run preview   # preview the production build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Working in this repo
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Start with `CLAUDE.md` — it defines how Claude (and humans) work here,
+including the verification bar. Then:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `docs/PRODUCT.md` — product principles and non-goals
+- `docs/DESIGN.md` — the visual/motion system (obsidian, silver, yuzu)
+- `docs/SECURITY.md` — threat model for this public static site
+- `docs/ROUTINES.md` — weekly maintenance routines
+- `docs/products-universe-marketing-brief.md` — narrative brief for `/products`
+- `.claude/skills/verify/SKILL.md` — how to verify changes end-to-end
+
+No change is done until it has been verified end-to-end in the browser,
+desktop and mobile, on both routes.
